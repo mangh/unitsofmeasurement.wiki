@@ -39,4 +39,4 @@ Each struct implements the corresponding unit as well as arithmetic and conversi
 * See [Definitions Explained](https://github.com/mangh/unitsofmeasurement/wiki/Definitions-explained) for details on definition semantics. 
 * See [demo definitions](https://github.com/mangh/unitsofmeasurement/blob/master/Demo/UnitsOfMeasurement/Units/_definitions.txt) for more samples and [demo units](https://github.com/mangh/unitsofmeasurement/tree/master/Demo/UnitsOfMeasurement/Units) for the corresponding, generated structs.
 
-Note that struct content (unit source text) is generated from [T4 text template](https://github.com/mangh/unitsofmeasurement/blob/master/Demo/UnitsOfMeasurement/Units/_generator.tt) that you can modify to fit structure and functionality of generated units to your needs.
+Note that struct content (unit source text) is generated from [T4 text template](https://github.com/mangh/unitsofmeasurement/blob/master/Demo/UnitsOfMeasurement/Units/_generator.tt) that you can modify (within methods `ProcessUnit` and `ProcessScale`) to fit structure and functionality of generated units to your needs.
