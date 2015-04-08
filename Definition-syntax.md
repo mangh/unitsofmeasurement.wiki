@@ -1,4 +1,3 @@
-### Definition syntax
 ```
 <Definition> ::= <Unit> | <Scale>
 <Unit> ::= 'unit'[<ValueType>] unit-name <Tags> [<Format>] '=' <Dim Expr> [ '|' <Dim Expr> ] ';'
@@ -47,7 +46,6 @@ Unit-, scale-name ::= identifier
         (*, /, +, -). It specifies a reference level for the associated scale.
 ```
 
-
 * Parser makes no assumptions of any conventions applied in engineering or measurement practice. Therefore you can choose any names, symbols and expressions (relationships) for your units.
 
 * All numbers, regardless of their syntax, are handled as floating-point numbers of the specified `<ValueType>`, with dot "." as a decimal point (invariant culture). For example: `123`, `456.78`, `1.0e-10`.
@@ -55,10 +53,16 @@ Unit-, scale-name ::= identifier
 * String literals in `<Dim Expr>` and `<Num Expr>` expressions are handled as numbers of unknown value. Their evaluation and syntax check is left to C# compiler. For example: `"Math.PI"`.
 
 * Single-line (`//`) and block (`/* */`) comments may be used to clarify (or exclude) sections of definitions.
+  
 
-### \<Dim Expr\> expressions of special importance
+**\<Dim Expr\> expressions of special importance**
 
-* Product (or quotient) of (exactly) 2 units, i.e. expression of the form `unit*unit` or `unit/unit`, generate _binary (2-argument)_ operators. For example the definition:
+* Product (or quotient) of (exactly) 2 units, i.e. expression of the form
+
+    * `unit * unit`
+    * `unit / unit`
+
+    generate _binary (2-argument)_ operators. For example the definition:
 
     ```
     unit Watt "W" = Joule / Second;
@@ -69,7 +73,13 @@ Unit-, scale-name ::= identifier
     public static Joule operator *(Watt lhs, Second rhs)
     public static Joule operator *(Second lhs, Watt rhs)
     ```
-* Product (or quotient) of a unit and numeric expression, i.e. expression of the form `unit*numexpr`, `numexpr*unit` or `unit/numexpr`, generate _conversion_ operators. For example the definition:
+* Product (or quotient) of a unit and numeric expression, i.e. expression of the form
+
+    * `unit * numexpr`
+    * `numexpr * unit`
+    * `unit / numexpr`
+
+    generate _conversion_ operators. For example the definition:
 
     ```
     unit Kilometer "km" = Meter / 1000;
