@@ -1,4 +1,5 @@
-### Sample unit definitions
+Assume you have prepared the following definitions in a text file:
+
 ```
 ///////////////////////////////////////////////////////
 //
@@ -34,6 +35,8 @@ These definitions would generate the following units (as C# structs):
 
 Each struct implements the corresponding unit as well as arithmetic and conversion relationships with other units as specified in the above definitions.
 
-See ["Definition Syntax"](https://github.com/mangh/unitsofmeasurement/wiki/Definition-syntax) and ["Definitions Explained"](https://github.com/mangh/unitsofmeasurement/wiki/Definitions-explained) for details on definition syntax and semantics. 
+* See [Definition Syntax](https://github.com/mangh/unitsofmeasurement/wiki/Definition-syntax) for details on definition syntax. 
+* See [Definitions Explained](https://github.com/mangh/unitsofmeasurement/wiki/Definitions-explained) for details on definition semantics. 
+* See [demo definitions](https://github.com/mangh/unitsofmeasurement/blob/master/Demo/UnitsOfMeasurement/Units/_definitions.txt) for more samples and [demo units](https://github.com/mangh/unitsofmeasurement/tree/master/Demo/UnitsOfMeasurement/Units) for the corresponding, generated structs.
 
-See [demo definitions](https://github.com/mangh/unitsofmeasurement/blob/master/Demo/UnitsOfMeasurement/Units/_definitions.txt) for more samples and [demo units](https://github.com/mangh/unitsofmeasurement/tree/master/Demo/UnitsOfMeasurement/Units) for the corresponding, generated classes. Note that class content (unit source text) is generated from ([T4 text template](https://github.com/mangh/unitsofmeasurement/blob/master/Demo/UnitsOfMeasurement/Units/_generator.tt)) that you can modify to fit structure and functionality of generated units to your needs.
+Note that struct content (unit source text) is generated from [T4 text template](https://github.com/mangh/unitsofmeasurement/blob/master/Demo/UnitsOfMeasurement/Units/_generator.tt) that you can modify to fit structure and functionality of generated units to your needs.
