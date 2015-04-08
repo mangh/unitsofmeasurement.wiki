@@ -103,7 +103,7 @@ Unit-, scale-name ::= identifier
     public static Joule operator *(Watt lhs, Second rhs)
     public static Joule operator *(Second lhs, Watt rhs)
     ```
-* Product (or quotient) of a unit and numeric expression, i.e. expression of the form `unit*numexpr`, `numexpr*unit`, `unit/numexpr` or `numexpr/unit`, generate _conversion_ operators. For example the definition:
+* Product (or quotient) of a unit and numeric expression, i.e. expression of the form `unit*numexpr`, `numexpr*unit` or `unit/numexpr`, generate _conversion_ operators. For example the definition:
 
     ```
     unit Kilometer "km" = Meter / 1000;
