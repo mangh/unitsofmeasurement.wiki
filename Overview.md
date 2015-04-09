@@ -26,12 +26,25 @@ unit Hour "h" = Minute / 60;
 //
 unit Meter_Sec "m/s" = Meter / Second;
 unit Kilometer_Hour "km/h" = Kilometer / Hour | Meter_Sec * (1/1000) / ((1/60)/60);
-```
-These definitions would generate the following units (as C# structs):
 
-* length units: *Meter*, *Kilometer*, *Inch*, *Foot*, *Yard*, *Mile*,
-* time units: *Second*, *Minute*, *Hour*,
+///////////////////////////////////////////////////////
+// 
+//  Currency
+//  Note: the rates (conversion factors) below are
+//  to be updated on application startup. 
+//
+unit<decimal> EUR "EUR" = <Money>;          // Euro 
+unit<decimal> USD "USD" = 1.3433 * EUR;     // US Dollar 
+unit<decimal> GBP "GBP" = 0.79055 * EUR;    // British Pound 
+unit<decimal> PLN "PLN" = 4.1437 * EUR;     // Polish Zloty 
+
+```
+The text file specifies required units, their naming, underlying value type (_float_, _double_ or _decimal_) as well as conversion and arithmetic (operator) relationships between units. The following units would be generated (as C# _structs_) from the above definitions:
+
+* length units: *Meter*, *Kilometer*, *Inch*, *Foot*, *Yard*, *Mile*
+* time units: *Second*, *Minute*, *Hour*
 * velocity units: *Meter_Sec*, *Kilometer_Hour*.
+* currency units: *EUR*, *USD*, *GBP*, *PLN*.
 
 Each struct implements the corresponding unit as well as arithmetic and conversion relationships with other units as specified in the above definitions.
 
