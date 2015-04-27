@@ -15,29 +15,29 @@
          +---> Man.UnitsOfMeasurement.Parser
 ```
 * Each component has a separate solution folder.
-* `RuntimeLoader` and/or `Catalog` can be safely removed from the solution without breaking the remaining functionality.
-* Parser location: `%LOCALAPPDATA%\Microsoft\VisualStudio\nn.n\Extensions\<VSIX_installation_folder>\Man.UnitsOfMeasurement.Parser.dll`.
+* RuntimeLoader and/or Catalog can be safely removed from the solution without breaking the remaining functionality.
+* Parser (%LOCALAPPDATA%\\Microsoft\\VisualStudio\\nn.n\\Extensions\\\<VSIX_installation_folder\>\\Man.UnitsOfMeasurement.Parser.dll) is required for parsing unit/scale text definitions at design-time. At run-time tt is also required by RuntimeLoader (if that is going to be used).
 
 #### Core
 
-Types to be implemented or used by dependent components. These are primarily:
+Types to be implemented or used by other components. These are primarily:
 
-* `IQuantity<T>` and `ILevel<T>` interfaces to be implemented by all unit / scale types.
-* `Unit<T>` and `Scale<T>` proxy types for handling / querying generated unit / scale types about their properties (`Sense`, `Family`, `Factor`, `Format`, `Symbol`, `Offset`). 
+* IQuantity\<T\> and ILevel\<T\> interfaces to be implemented by all unit / scale types.
+* Unit\<T\> and Scale\<T\> proxy types for handling / querying generated unit / scale types about their properties (Sense, Family, Factor, Format, Symbol, Offset). 
 
 #### Units
 
-User definitions (data model), generating template and generated (unit and/or scale) types:
+User definitions of units/scales (data model), generating template and generated unit/scale types:
 
-* `_definitions.txt` : unit & scale definitions (input for `_generator.tt`).
-* `_generator.tt` : T4 template for generating unit & scale types (in .cs files). You can change content of generated types by modifying `ProcessUnit` and/or `ProcessScale` methods within this template.
-* `_generator.txt` : report from generating units & scales.
-* `*.cs` : generated unit & scale types as well as user `.cs` files extending functionality of generated types.
+* \_definitions.txt : unit & scale definitions (input for \_generator.tt).
+* \_generator.tt : T4 template for generating unit & scale types (in .cs files). You can change content of generated types by modifying ProcessUnit and/or ProcessScale methods within this template.
+* \_generator.txt : report from generating units & scales.
+* \*.cs : generated unit & scale types as well as user .cs files extending functionality of generated types.
 
 #### Catalog
 
-* `UnitCatalog<T>` for 1) cataloging and querying unit collections 2) parsing text input into `IQuantity<T>` values.
-* `ScaleCatalog<T>` for 1) cataloging and querying scale collections 2) parsing text input into `ILevel<T>` values.
+* UnitCatalog\<T\> for 1) cataloging and querying unit collections 2) parsing text input into IQuantity\<T\> values.
+* ScaleCatalog\<T\> for 1) cataloging and querying scale collections 2) parsing text input into ILevel\<T\> values.
 
 Sample usage:
 ```C#
@@ -67,8 +67,8 @@ if (scales.TryParse("100 °C", out level))
 #### RuntimeLoader
 
 * To load (late) units and scales from a definition text file at run-time.
-* You can also change content of generated types by modifying `ProcessUnit` and/or `ProcessScale` methods within `RuntimeLoader\Generator.tt` (preprocessed/run-time) template.
-* Apart from `Core` types it depends also on types from `Man.UnitsOfMeasurement.Parser.dll`.
+* You can also change content of generated types by modifying ProcessUnit and/or ProcessScale methods within RuntimeLoader\\Generator.tt (preprocessed/run-time) template.
+* Apart from Core types it depends also on types from Man.UnitsOfMeasurement.Parser.dll.
 
 Sample usage:
 ```C#
