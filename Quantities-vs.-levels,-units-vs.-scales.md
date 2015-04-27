@@ -11,15 +11,17 @@ unit DegCelsius "\u00B0C" "deg.C" = DegKelvin;
 unit DegRankine "\u00B0R" "deg.R" = (9/5) * DegKelvin;
 unit DegFahrenheit "\u00B0F" "deg.F" = (9/5) * DegKelvin;
 
-// The following scales take absolute zero temperature (expressed in scale
-// units) as a common reference level, used when converting levels from
-// one scale to another:
-scale Kelvin = DegKelvin 0.0;
-scale Celsius = DegCelsius -273.15;
-scale Rankine = DegRankine 0.0;
-scale Fahrenheit = DegFahrenheit -273.15 * (9 / 5) + 32;
+// The following scales take Absolute Zero temperature
+// (expressed in scale units) as a common reference level,
+// used when converting levels from one scale to another:
+scale Kelvin AbsoluteZero = DegKelvin 0.0;
+scale Celsius AbsoluteZero = DegCelsius -273.15;
+scale Rankine AbsoluteZero = DegRankine 0.0;
+scale Fahrenheit AbsoluteZero = DegFahrenheit -273.15 * (9 / 5) + 32;
 ```
-Scale is built on top of its associated unit: the unit is embedded in the scale and provides the scale with dimension, family, conversion factor and symbols (tags). Reference level (inherent to the scale) is the only factor that makes it (structurally) different from unit; functionally, there are more differences regarding its arithmetic (see below).
+Scale is built on top of its associated unit: the unit is embedded in the scale and provides the scale with dimension, conversion factor and symbols (tags). Reference level (specific to the scale) is the only factor that makes it (structurally) different from unit. Functionally, there are more differences regarding arithmetic that is allowed for units and scales (see below).
+
+Note that all scales in the example above share the same _AbsoluteZero_ identifier (as a name of the reference level that is common to all scales). This way the scales are combined into a [conversion family](https://github.com/mangh/unitsofmeasurement/wiki/Families) i.e. subset of scales that can be converted to each other.
 
 Unit instances (objects) play the role of quantities (implement _IQuantity\<T\>_ interface), whereas scale instances (objects) play the role of levels (implement _ILevel\<T\>_ interface, _T_ = _double_ |  _float_ | _decimal_):
 ```
@@ -32,17 +34,28 @@ Console.Writeline((DegKelvin)delta);    // output: 5 K
 ```
 Note also differences in quantity and level arithmetic. In particular, you cannot add, multiply or divide levels as you can do it with quantities. You can only subtract levels (giving quantity) and add/subtract quantity to/from level (giving level). In more details it is shown in the following table:
 
-| op | quantity arithmetic                  | level arithmetic                              |
-|--- |--------------------------------------|-----------------------------------------------|
-| `+`  | `quantity + quantity -> quantity`      | `level + quantity | quantity + level -> level` |
-| `++` | `++quantity | quantity++ -> quantity` | `++level | level++ -> level`                   |
-| `-`  | `quantity - quantity -> quantity`      | `level - level -> quantity | level - quantity -> level`                     |
-| `--` | `--quantity | quantity-- -> quantity`  | `--level | level-- -> level`                   |
-| `*`  | `quantity * number -> quantity`        | `N/A`                                           |
-| `/`  | `quantity / number -> quantity`        | `N/A`                                           |
-| `*`  | `quantity * quantity -> quantity`      | `N/A`                                           |
-| `/`  | `quantity / quantity -> quantity`      | `N/A`                                           |
-
+```
+  OP        QUANTITY ARITHMETIC                LEVEL ARITHMETIC
++----+----------------------------------+-----------------------------------+
+| +  | quantity + quantity -> quantity  | level + quantity -> level         |
+|    |                                  | quantity + level -> level         |
++----+----------------------------------+-----------------------------------+
+| ++ | ++quantity -> quantity           | ++level -> level                  |
+|    | quantity++ -> quantity           | level++ -> level                  |
++----+----------------------------------+-----------------------------------+
+| -  | quantity - quantity -> quantity  | level - level -> quantity         |
+|    |                                  | level - quantity -> level         |
++----+----------------------------------+-----------------------------------+
+| -- | --quantity -> quantity           | --level -> level                  |
+|    | quantity-- -> quantity           | level-- -> level                  |
++----+----------------------------------+-----------------------------------+
+| *  | quantity * number -> quantity    | N/A                               |
+|    | quantity * quantity -> quantity  |                                   |
++----+----------------------------------+-----------------------------------+
+| /  | quantity / number -> quantity    | N/A                               |
+|    | quantity / quantity -> quantity  |                                   |
++--- +----------------------------------+-----------------------------------+
+```
 For example:
 ```
 Celsius final = initial + delta; // final level at 10°C (level = level + quantity)
