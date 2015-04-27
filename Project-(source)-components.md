@@ -16,7 +16,7 @@
 ```
 * Each component has a separate solution folder.
 * RuntimeLoader and/or Catalog can be safely removed from the solution without breaking the remaining functionality.
-* Parser (%LOCALAPPDATA%\\Microsoft\\VisualStudio\\nn.n\\Extensions\\\<VSIX_installation_folder\>\\Man.UnitsOfMeasurement.Parser.dll) is required for parsing unit/scale text definitions at design-time. At run-time it is also required by RuntimeLoader (if that is going to be used).
+* Parser (%LOCALAPPDATA%\\Microsoft\\VisualStudio\\nn.n\\Extensions\\\<VSIX_installation_folder\>\\Man.UnitsOfMeasurement.Parser.dll) is required for parsing unit/scale text definitions at design-time. At run-time it may also be also required by RuntimeLoader (if that is going to be used).
 
 #### Core
 
