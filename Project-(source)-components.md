@@ -15,29 +15,29 @@
          +---> Man.UnitsOfMeasurement.Parser
 ```
 * Each component has a separate solution folder.
-* RuntimeLoader and/or Catalog can be safely removed from the solution without breaking the remaining functionality.
-* Parser (%LOCALAPPDATA%\\Microsoft\\VisualStudio\\nn.n\\Extensions\\\<VSIX_installation_folder\>\\Man.UnitsOfMeasurement.Parser.dll) is required for parsing unit/scale text definitions at design-time. At run-time it may also be also required by RuntimeLoader (if that is going to be used).
+* _RuntimeLoader_ and/or _Catalog_ can be safely removed from the solution without breaking the remaining functionality.
+* Parser (_%LOCALAPPDATA%\\Microsoft\\VisualStudio\\nn.n\\Extensions\\\<VSIX_installation_folder\>\\Man.UnitsOfMeasurement.Parser.dll_) is required for parsing unit/scale text definitions at design-time. It is also required by _RuntimeLoader_ at run-time (if the loader is to be used at run-time).
 
 #### Core
 
 Types to be implemented or used by other components. These are primarily:
 
-* IQuantity\<T\> and ILevel\<T\> interfaces to be implemented by all unit / scale types.
-* Unit\<T\> and Scale\<T\> proxy types for handling / querying generated unit / scale types about their properties (Sense, Family, Factor, Format, Symbol, Offset). 
+* _IQuantity\<T\>_ and _ILevel\<T\>_ interfaces to be implemented by all unit / scale types.
+* _Unit\<T\>_ and _Scale\<T\>_ proxy types for handling / querying generated unit / scale types about their properties (_Sense_, _Family_, _Factor_, _Format_, _Symbol_, _Offset_). 
 
 #### Units
 
-User definitions of units/scales (data model), generating template and generated unit/scale types:
+User definitions (units/scales data model), generating template and generated unit/scale types:
 
-* \_definitions.txt : unit & scale definitions (input for \_generator.tt).
-* \_generator.tt : T4 template for generating unit & scale types (in .cs files). You can change content of generated types by modifying ProcessUnit and/or ProcessScale methods within this template.
-* \_generator.txt : report from generating units & scales.
-* \*.cs : generated unit & scale types as well as user .cs files extending functionality of generated types.
+* _\_definitions.txt_ : unit & scale definitions (input for _\_generator.tt_).
+* _\_generator.tt_ : T4 template for generating unit & scale types (in .cs files). You can customize generated types by modifying _ProcessUnit_ and/or _ProcessScale_ methods within this template.
+* _\_generator.txt_ : report from generating units & scales.
+* _\*.cs_ : generated unit & scale types as well as user .cs files extending functionality of generated types.
 
 #### Catalog
 
-* UnitCatalog\<T\> for 1) cataloging and querying unit collections 2) parsing text input into IQuantity\<T\> values.
-* ScaleCatalog\<T\> for 1) cataloging and querying scale collections 2) parsing text input into ILevel\<T\> values.
+* _UnitCatalog\<T\>_ for 1) cataloging and querying unit collections 2) parsing text input into _IQuantity\<T\>_ values.
+* _ScaleCatalog\<T\>_ for 1) cataloging and querying scale collections 2) parsing text input into _ILevel\<T\>_ values.
 
 Sample usage:
 ```C#
@@ -66,12 +66,13 @@ if (scales.TryParse("100 °C", out level))
 
 #### RuntimeLoader
 
-* To load (late) units and scales from a definition text file at run-time.
-* You can also change content of generated types by modifying ProcessUnit and/or ProcessScale methods within RuntimeLoader\\Generator.tt (preprocessed/run-time) template.
-* Apart from Core types it depends also on types from Man.UnitsOfMeasurement.Parser.dll.
+* To load (late) units and scales from a definition text file (or string) at run-time. Late definitions have the same syntax as compile-time definitions and may refer to compile-time units exactly the same way as if it were specified at compile time.
+* You can customize generated types by modifying _ProcessUnit_ and/or _ProcessScale_ methods within _RuntimeLoader\\Generator.tt_ (preprocessed/run-time) template.
+* The loader requires types from _Man.UnitsOfMeasurement.Parser.dll_ at runtime (apart from _Core_ types it requires at compile-time).
 
 Sample usage:
 ```C#
+// Note that the definitions below refer to compile-time unit "Meter" 
 string lateUnitDefinitions =
        "unit /* international */ Cable \"cb\" = Meter / 185.2;" +
        "unit /* international */ NauticalMile \"nmi\" = Meter / 1852;";
