@@ -1,4 +1,4 @@
-Assume you have prepared the following definitions in a text file:
+Assume we have prepared the following definitions in a text file (_\_definitions.txt_):
 
 ```
 ///////////////////////////////////////////////////////
@@ -39,14 +39,16 @@ unit<decimal> GBP "GBP" = 0.79055 * EUR;    // British Pound
 unit<decimal> PLN "PLN" = 4.1437 * EUR;     // Polish Zloty 
 
 ```
-The text file specifies required units, their naming, underlying value type (_float_, _double_, _decimal_) as well as conversion and arithmetic (operator) relationships between units. The following units would be generated (as C# _structs_) from the above definitions:
+The text specifies required units (e.g. _Meter_, _Kilometer\_Hour_ etc.), unit symbols (_"m"_, _"km/h"_), underlying value type (_double_ as a default, _float_, _decimal_) as well as conversion (e.g. _Hour = Minute / 60_) or arithmetic (e.g. _Meter\_Sec = Meter / Second_) relationships between units.
+
+Next we run template transformation (_"Run Custom Tool"_) on _\_generator.tt_. It takes the above definitions as input and generates the following units (as C# _structs_) in _\_generator.cs_ output file:
 
 * length units: *Meter*, *Kilometer*, *Inch*, *Foot*, *Yard*, *Mile*
 * time units: *Second*, *Minute*, *Hour*
 * velocity units: *Meter_Sec*, *Kilometer_Hour*.
 * currency units: *EUR*, *USD*, *GBP*, *PLN*.
 
-Each _struct_ implements the corresponding unit as well as arithmetic and conversion relationships with other units as specified in the above definitions. See [demo definitions](https://github.com/mangh/unitsofmeasurement/blob/master/Demo/UnitsOfMeasurement/Units/_definitions.txt) for more extensive sample and [demo units](https://github.com/mangh/unitsofmeasurement/tree/master/Demo/UnitsOfMeasurement/Units) for the corresponding, generated _structs_.
+See [demo definitions](https://github.com/mangh/unitsofmeasurement/blob/master/Demo/UnitsOfMeasurement/Units/_definitions.txt) for more extensive sample and [demo units](https://github.com/mangh/unitsofmeasurement/tree/master/Demo/UnitsOfMeasurement/Units) for the corresponding, generated _structs_.
 
 See [Definition Syntax](https://github.com/mangh/unitsofmeasurement/wiki/Definition-syntax) for details on definition syntax and [Definitions Explained](https://github.com/mangh/unitsofmeasurement/wiki/Definitions-explained) for details on their semantics. 
 
