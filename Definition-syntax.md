@@ -1,13 +1,13 @@
 ```
 <Definition> ::= <Unit> | <Scale>
 <Unit> ::= 'unit'[<ValueType>] unit-name <Tags> [<Format>] '=' <Dim Expr> [ '|' <Dim Expr> ] ';'
-<Scale> ::= 'scale' scale-name [<Format>] '=' unit-name <Num Expr> ';'
+<Scale> ::= 'scale' scale-name [<Format>] [refpoint]'=' unit-name <Num Expr> ';'
     
 <ValueType> ::= '<double>' | '<float>' | '<decimal>'
 
         Numeric type underlying the unit. Optional. The default is '<double>'.
 
-Unit-, scale-name ::= identifier
+unit-, scale-name ::= identifier
  
         The identifier has to be valid both as a C# class name and a file name.
         For example: Meter.
@@ -19,16 +19,24 @@ Unit-, scale-name ::= identifier
 
 <Format> ::= ':' StringLiteral
 
-        String to be used as a composite format parameter in ToString (format, …)
+        String to be used as a composite format parameter in ToString(format, …)
         or String.Format(format, …) output methods. Optional. The default is
-        "{0} {1}": {0} as a value placeholder, {1} as a placeholder for unit symbol (tag).
+        "{0} {1}": {0} as a value placeholder, {1} as a placeholder for
+        unit symbol (tag).
+
+refpoint ::= identifier
+ 
+        Symbolic name (reference point identifier) to distinguish scale families
+        derived from the same units but bound to different reference levels.
+        For example: AbsoluteZero.
 
 <Dim Expr> ::= dimensional expression
 
-        An expression build of numbers, string literals, unit names, dimension
-        keywords (magnitudes) and multiplicative operators (*, /). It sets dimension
-        of the unit, its conversion factor and arithmetic (operator) relationship
-        with other units. There might be several expressions (ways) to obtain the unit.
+        An expression build of numbers, string literals, unit names,
+        dimension keywords (magnitudes) and multiplicative operators (*, /).
+        It sets dimension of the unit, its conversion factor and arithmetic
+        (operator) relationship with other units. There might be several
+        expressions (ways) to obtain the unit.
 
 <Magnitude> ::= '<Length>'
              |  '<Time>'
