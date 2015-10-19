@@ -1,4 +1,4 @@
-Assume we have prepared the following definitions in a text file (_\_definitions.txt_):
+Assume you have prepared the following definitions in a text file (_\_definitions.txt_):
 
 ```
 ///////////////////////////////////////////////////////
@@ -39,17 +39,21 @@ unit<decimal> GBP "GBP" = 0.79055 * EUR;    // British Pound
 unit<decimal> PLN "PLN" = 4.1437 * EUR;     // Polish Zloty 
 
 ```
-The text specifies required units (e.g. _Meter_, _Kilometer\_Hour_ etc.), unit symbols (_"m"_, _"km/h"_), underlying value type (_double_ as a default, _float_, _decimal_) as well as conversion (e.g. _Hour = Minute / 60_) or arithmetic (e.g. _Meter\_Sec = Meter / Second_) relationships between units.
+The text specifies required units (_Meter_, _Meter\_Sec_ etc.), unit symbols (_"m"_, _"m/s"_), underlying value type (_double_ as a default, _float_, _decimal_) as well as conversion (e.g. _Hour = Minute / 60_) and/or arithmetic (e.g. _Meter\_Sec = Meter / Second_) relationships between units.
 
-Next we run template transformation (_"Run Custom Tool"_) on _\_generator.tt_. It takes the above definitions as input and generates the following units (as C# _structs_) in _\_generator.cs_ output file:
+Next you run template transformation (_"Run Custom Tool"_ on _\_generator.tt_). It takes the above definitions as input and generates the following units (as C# _partial structs_ in _\_generator.cs_ output file):
 
 * length units: *Meter*, *Kilometer*, *Inch*, *Foot*, *Yard*, *Mile*
 * time units: *Second*, *Minute*, *Hour*
 * velocity units: *Meter_Sec*, *Kilometer_Hour*.
 * currency units: *EUR*, *USD*, *GBP*, *PLN*.
 
-See [demo definitions](https://github.com/mangh/unitsofmeasurement/blob/master/Demo/UnitsOfMeasurement/Units/_definitions.txt) for more extensive sample and [demo units](https://github.com/mangh/unitsofmeasurement/tree/master/Demo/UnitsOfMeasurement/Units) for the corresponding, generated _structs_.
+That's all. Now you can compile the project and make use of generated units in your application.
 
-See [Definition Syntax](https://github.com/mangh/unitsofmeasurement/wiki/Definition-syntax) for details on definition syntax and [Definitions Explained](https://github.com/mangh/unitsofmeasurement/wiki/Definitions-explained) for details on their semantics. 
+Note that _struct_ content is generated from [T4 text template](https://github.com/mangh/unitsofmeasurement/blob/master/Demo/UnitsOfMeasurement/Units/_generator.tt) that you can modify (within _ProcessUnit_ and _ProcessScale_ methods) to fit structure and functionality of generated units to your needs. You can further extend functionality of generated _partial structs_ by writing your own extensions.
 
-Note that _struct_ content (unit source text) is generated from [T4 text template](https://github.com/mangh/unitsofmeasurement/blob/master/Demo/UnitsOfMeasurement/Units/_generator.tt) that you can modify (within _ProcessUnit_ and _ProcessScale_ methods) to fit structure and functionality of generated units to your needs.
+See [demo definitions](https://github.com/mangh/unitsofmeasurement/blob/master/Demo/UnitsOfMeasurement/Units/_definitions.txt) for more extensive sample and [demo units](https://github.com/mangh/unitsofmeasurement/tree/master/Demo/UnitsOfMeasurement/Units) for the corresponding, generated _structs_. See also:
+
+* [Definition Syntax](https://github.com/mangh/unitsofmeasurement/wiki/Definition-syntax) for details on definition syntax,
+* [Definitions Explained](https://github.com/mangh/unitsofmeasurement/wiki/Definitions-explained) on its semantics,
+* [Project components](https://github.com/mangh/unitsofmeasurement/wiki/Project-%28source%29-components) to understand Units of Measurement project structure.
