@@ -50,8 +50,9 @@ refpoint ::= identifier
 
 <Num Expr> ::= numeric expression
 
-        An expression build of numbers, string literals and arithmetic operators
-        (*, /, +, -). It specifies a reference level for the associated scale.
+        An expression build of numbers, string literals and arithmetic
+        operators (*, /, +, -). It specifies a reference level for the
+        associated scale.
 ```
 
 * Parser makes no assumptions of any conventions applied in engineering or measurement practice. Therefore you can choose any names, symbols and expressions (relationships) for your units.
