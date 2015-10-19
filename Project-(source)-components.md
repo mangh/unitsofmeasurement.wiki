@@ -14,23 +14,23 @@
          |                      v
          +---> Man.UnitsOfMeasurement.Parser
 ```
-* Each component has a separate solution folder.
+* Each component has a separate solution folder: _Core_, _Units_, _Catalog_, _RuntimeLoader_.
 * _RuntimeLoader_ and/or _Catalog_ can be safely removed from the solution without breaking the remaining functionality.
 * Parser (_%LOCALAPPDATA%\\Microsoft\\VisualStudio\\nn.n\\Extensions\\\<VSIX_installation_folder\>\\Man.UnitsOfMeasurement.Parser.dll_) is required for parsing unit/scale text definitions at design-time. It is also required by _RuntimeLoader_ at run-time (if the loader is to be used at run-time).
 
 #### Core
 
-Types to be implemented or used by other components. These are primarily:
+Types to be implemented or used by other components:
 
+* _Dimension_ struct providing dimensional aspect (sense) of units (_Length_, _Time_, _Mass_, _Temperature_ etc.)
+* _SymbolCollection_ supporting multiple unit symbols (e.g.: "m", "meter", "metre" for _Meter_ unit).
 * _IQuantity\<T\>_ and _ILevel\<T\>_ interfaces to be implemented by all unit / scale types.
-* _Unit\<T\>_ and _Scale\<T\>_ proxy types for handling / querying generated unit / scale types about their properties (_Sense_, _Family_, _Factor_, _Format_, _Symbol_, _Offset_). 
+* _Unit\<T\>_ and _Scale\<T\>_ proxy types for handling / querying generated unit / scale types about their properties (_Sense_, _Family_, _Factor_, _Format_, _Symbol_, _Offset_).
 
 #### Units
 
-User definitions (units/scales data model), generating template and generated unit/scale types:
-
-* _\_definitions.txt_ : unit & scale definitions (input for _\_generator.tt_).
-* _\_generator.tt_ : T4 template for generating unit & scale types (in .cs files). You can customize generated types by modifying _ProcessUnit_ and/or _ProcessScale_ methods within this template.
+* _\_definitions.txt_ : unit & scale user definitions (input for _\_generator.tt_).
+* _\_generator.tt_ : T4 template for generating unit & scale types (in .cs file(s)). You can customize generated types by modifying _ProcessUnit_ and/or _ProcessScale_ methods within this template.
 * _\_generator.txt_ : report from generating units & scales.
 * _\*.cs_ : generated unit & scale types as well as user .cs files extending functionality of generated types.
 
