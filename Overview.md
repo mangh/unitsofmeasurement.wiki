@@ -1,6 +1,6 @@
 UnitsOfMeasurement project provides you with [the source components](https://github.com/mangh/unitsofmeasurement/wiki/Project-%28source%29-components) (C# source files and T4 text templates) for creating and managing unit of measurement types that you may need in your C# application.
 
-Basically what is left for you to do - after the project is created from the template - is to specify required units in a text file (_\_definitions.txt_) and generate corresponding unit types according to T4 text template (_\_generator.tt_). Target unit types may be created either in a single .cs file (_\_generator.cs_) or in multiple .cs files (one for each unit: _Meter.cs_, _Second.cs_, ...), depending on boolean variable (_\__one_cs_file_) specified in the template. The process is shown on the below diagram:
+Basically what is left for you to do - after the project is created from the template - is to specify required units in a text file (_\_definitions.txt_) and generate corresponding unit types according to T4 text template ([_\_generator.tt_](https://github.com/mangh/unitsofmeasurement/blob/master/Demo/UnitsOfMeasurement/Units/_generator.tt)). Target unit types may be created either in a single .cs file (_\_generator.cs_) or in multiple .cs files (one for each unit: _Meter.cs_, _Second.cs_, ...), depending on boolean variable (_\__one_cs_file_) specified in the template. The process is shown on the below diagram:
 
 ![Overview](https://github.com/mangh/unitsofmeasurement/wiki/overview.png)
 
@@ -58,7 +58,7 @@ Next you run template transformation (_"Run Custom Tool"_ on _\_generator.tt_). 
 
 That's all. Now you can compile the project and make use of generated units in your application.
 
-Note that you can modify [the template](https://github.com/mangh/unitsofmeasurement/blob/master/Demo/UnitsOfMeasurement/Units/_generator.tt) (within _ProcessUnit_ and _ProcessScale_ methods in _\_generator.tt_) to fit structure and functionality of generated units to your needs. You can further extend functionality of generated _partial structs_ by writing your own extensions.
+Note that you can modify [the template](https://github.com/mangh/unitsofmeasurement/blob/master/Demo/UnitsOfMeasurement/Units/_generator.tt) (within _ProcessUnit_ and _ProcessScale_ methods) to fit structure and functionality of generated units to your needs. You can further extend functionality of generated _partial structs_ by writing your own extensions.
 
 **See also**
 
