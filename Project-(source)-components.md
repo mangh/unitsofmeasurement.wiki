@@ -2,7 +2,7 @@
 ![Component Dependency Diagram](https://github.com/mangh/unitsofmeasurement/wiki/Component-Dependency-Diagram.png)
 * Each component has a separate solution folder: _Core_, _Units_, _Catalog_, _RuntimeLoader_.
 * _RuntimeLoader_ and/or _Catalog_ can be safely removed from the solution without breaking the remaining functionality.
-* Parser (_%LOCALAPPDATA%\\Microsoft\\VisualStudio\\nn.n\\Extensions\\\<VSIX_installation_folder\>\\Man.UnitsOfMeasurement.Parser.dll_) is required for parsing unit/scale text definitions at design-time. It is also required by _RuntimeLoader_ at run-time (if the loader is to be used at run-time).
+* Parser (_%LOCALAPPDATA%\\Microsoft\\VisualStudio\\nn.n\\Extensions\\\<VSIX_installation_folder\>\\Man.UnitsOfMeasurement.Parser.dll_) is required for parsing unit/scale text definitions at design-time. It may also be required by _RuntimeLoader_ at run-time (if the loader is to be used at run-time).
 
 #### Core
 
