@@ -34,7 +34,7 @@ Console.Writeline((DegKelvin)delta);    // output: 5 K
 ```
 Quantity and level arithmetics are different: you cannot add, multiply or divide levels as you can do it with quantities; you can only subtract levels (giving quantity) and add/subtract quantity to/from level (giving level). In more details it is shown in the following table:
 
-<table style="background-color: floralwhite;">
+<table style="background-color: floralwhite; width:100%">
     <tr style="text-align: left;">
 		<th style="text-align: center;">operator</th><th>quantity arithmetic</th><th>level arithmetic</th>
     </tr>
