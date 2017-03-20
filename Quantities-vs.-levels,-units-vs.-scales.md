@@ -19,7 +19,7 @@ scale Celsius AbsoluteZero = DegCelsius -273.15;
 scale Rankine AbsoluteZero = DegRankine 0.0;
 scale Fahrenheit AbsoluteZero = DegFahrenheit -273.15 * (9 / 5) + 32;
 ```
-Scale is built on top of its associated unit: the unit is embedded in the scale and provides the scale with dimension, conversion factor and symbols (tags). Reference level (specific to the scale) is the only factor that makes it (structurally) different from unit. Functionally, there are more differences regarding arithmetic that is allowed for units and scales (see below).
+Scale is built on top of its associated unit: the unit is embedded in the scale and provides the scale with dimension, conversion factor and symbols (tags). Offset to the reference level (specific to the scale) seems to be the only factor that makes it (structurally) different from unit. More important (functional) distinction lies in arithmetic which is different for units and scales (see below) and this is vital for dimensional analysis.
 
 Note that all scales in the example above share the same _AbsoluteZero_ identifier (as a name of the reference level that is common to all scales). This way the scales are combined into a [conversion family](https://github.com/mangh/unitsofmeasurement/wiki/Families) i.e. subset of scales that can be converted to each other.
 
@@ -32,30 +32,32 @@ DegCelsius delta = new DegCelsius(5.0); // increase in temperature of 5°C (quan
 Console.Writeline((Kelvin)initial);     // output: 278.15 K
 Console.Writeline((DegKelvin)delta);    // output: 5 K
 ```
-Note also differences in quantity and level arithmetic. In particular, you cannot add, multiply or divide levels as you can do it with quantities. You can only subtract levels (giving quantity) and add/subtract quantity to/from level (giving level). In more details it is shown in the following table:
+Quantity and level arithmetics are different: you cannot add, multiply or divide levels as you can do it with quantities; you can only subtract levels (giving quantity) and add/subtract quantity to/from level (giving level). In more details it is shown in the following table:
 
-```
-  OP        QUANTITY ARITHMETIC                LEVEL ARITHMETIC
-+----+----------------------------------+-----------------------------------+
-| +  | quantity + quantity -> quantity  | level + quantity -> level         |
-|    |                                  | quantity + level -> level         |
-+----+----------------------------------+-----------------------------------+
-| ++ | ++quantity -> quantity           | ++level -> level                  |
-|    | quantity++ -> quantity           | level++ -> level                  |
-+----+----------------------------------+-----------------------------------+
-| -  | quantity - quantity -> quantity  | level - level -> quantity         |
-|    |                                  | level - quantity -> level         |
-+----+----------------------------------+-----------------------------------+
-| -- | --quantity -> quantity           | --level -> level                  |
-|    | quantity-- -> quantity           | level-- -> level                  |
-+----+----------------------------------+-----------------------------------+
-| *  | quantity * number -> quantity    | N/A                               |
-|    | quantity * quantity -> quantity  |                                   |
-+----+----------------------------------+-----------------------------------+
-| /  | quantity / number -> quantity    | N/A                               |
-|    | quantity / quantity -> quantity  |                                   |
-+--- +----------------------------------+-----------------------------------+
-```
+<table style="background-color: floralwhite;">
+    <tr style="text-align: left;">
+		<th style="text-align: center;">operator</th><th>quantity arithmetic</th><th>level arithmetic</th>
+    </tr>
+    <tr>
+		<td style="text-align: center;">+</td><td>quantity + quantity &rarr; quantity</td><td>level + quantity &rarr; level<br/>quantity + level &rarr; level</td>
+    </tr>
+    <tr>
+		<td style="text-align: center;">-</td><td>quantity - quantity &rarr; quantity</td><td>level - level &rarr; quantity<br/>level - quantity &rarr; level</td>
+    </tr>
+    <tr>
+		<td style="text-align: center;">++</td><td>++quantity &rarr; quantity<br/>quantity++ &rarr; quantity</td><td>++level &rarr; level<br/>level++ &rarr; level</td>
+    </tr>
+    <tr>
+		<td style="text-align: center;">--</td><td>--quantity &rarr; quantity<br/>quantity-- &rarr; quantity</td><td>--level &rarr; level<br/>level-- &rarr; level</td>
+    </tr>
+    <tr>
+		<td style="text-align: center;">*</td><td>quantity * number &rarr; quantity<br/>number * quantity &rarr; quantity<br/>quantity * quantity &rarr; quantity</td><td style="color: darkred;"><i>not available</i></td>
+    </tr>
+    <tr>
+		<td style="text-align: center;">/</td><td>quantity / number &rarr; quantity<br/>number / quantity &rarr; quantity<br/>quantity / quantity &rarr; quantity</td><td style="color: darkred;"><i>not available</i></td>
+    </tr>
+</table>
+
 For example:
 ```
 Celsius final = initial + delta; // final level at 10°C (level = level + quantity)

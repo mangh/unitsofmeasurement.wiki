@@ -1,7 +1,7 @@
 ```
 <Definition> ::= <Unit> | <Scale>
 <Unit> ::= 'unit'[<ValueType>] unit-name <Tags> [<Format>] '=' <Dim Expr> [ '|' <Dim Expr> ] ';'
-<Scale> ::= 'scale' scale-name [<Format>] [refpoint]'=' unit-name <Num Expr> ';'
+<Scale> ::= 'scale' scale-name [<Format>] [refpoint] '=' unit-name <Num Expr> ';'
     
 <ValueType> ::= '<double>' | '<float>' | '<decimal>'
 
@@ -33,10 +33,10 @@ refpoint ::= identifier
 <Dim Expr> ::= dimensional expression
 
         An expression build of numbers, string literals, unit names,
-        dimension keywords (magnitudes) and multiplicative operators (*, /).
+        dimension keywords (magnitudes) and multiplicative operators (*|^, /).
         It sets dimension of the unit, its conversion factor and arithmetic
-        (operator) relationship with other units. There might be several
-        expressions (ways) to obtain the unit.
+        (operator) relationship with other units. There might be several,
+        separated by the pipe symbol '|' expressions (ways) to obtain the unit.
 
 <Magnitude> ::= '<Length>'
              |  '<Time>'
@@ -69,6 +69,7 @@ refpoint ::= identifier
 * Product (or quotient) of (exactly) 2 units, i.e. expression of the form
 
     * `unit * unit`
+	* `unit ^ unit` (as of rel 2.0)
     * `unit / unit`
 
     generate _binary (2-argument)_ operators. For example the definition:
@@ -99,3 +100,18 @@ refpoint ::= identifier
     public static explicit operator Meter(Kilometer q)
     public static explicit operator Kilometer(Meter q)
     ```
+
+**Wedge operator "^"**
+
+As of release 2.0 wedge operator "^" has been introduced for multiplying units (and only units) apart from the standard star operator "\*". This allows to make a distinction between scalar (\*) and vector (^) products that create different units from the same factors, for example:
+```
+unit Joule "J" = Newton * Meter;          /*energy*/
+unit NewtonMeter "N*m" = Newton ^ Meter;  /*torque*/
+```
+which translates into:
+```C#
+public static Joule operator *(Newton lhs, Meter rhs) { ... }
+public static Joule operator *(Meter lhs, Newton rhs) { ... }
+public static NewtonMeter operator ^(Newton lhs, Meter rhs) { ... }
+public static NewtonMeter operator ^(Meter lhs, Newton rhs) { ... }
+```
