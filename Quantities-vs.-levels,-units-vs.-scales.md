@@ -4,6 +4,8 @@ _Quantity_ is simply an amount (number) of a given _unit_ of measurement. Formal
 
 Having in mind the above duality, how can we convert 5°C into Kelvins? As a _quantity_ (increase) it would be converted to 5 K (increase of 5 degree Kelvin), but as a _level_ it would be converted to 278.15 K (corresponding level on Kelvin scale). It is not clear which is correct unless the temperature is clearly qualified as either _quantity_ or _level_.
 
+#### **Defining units and scales**
+
 For the above reason unit and scale classes are designed as distinct (though interrelated). At definition stage they are defined separately under different names. A unit has to be specified first before it can be assigned to a scale (along with a suitable reference level). For example:
 ```
 unit DegKelvin "K" "deg.K" = <Temperature>;
@@ -23,7 +25,9 @@ Scale is built on top of its associated unit: the unit is embedded in the scale 
 
 Note that all scales in the example above share the same _AbsoluteZero_ identifier (as a name of the reference level that is common to all scales). This way the scales are combined into a [conversion family](https://github.com/mangh/unitsofmeasurement/wiki/Families) i.e. subset of scales that can be converted to each other.
 
-Unit instances (objects) play the role of quantities (implement _IQuantity\<T\>_ interface), whereas scale instances (objects) play the role of levels (implement _ILevel\<T\>_ interface, _T_ = _double_ |  _float_ | _decimal_):
+#### **Quantities and levels as instances of units and scales**
+
+Unit instances (objects) play the role of _quantities_ (implement _IQuantity\<T\>_ interface), whereas scale instances (objects) play the role of _levels_ (implement _ILevel\<T\>_ interface), _T_ = _double_ |  _float_ | _decimal_:
 ```
 Celsius initial = new Celsius(5.0);     // initial temperature (level) at 5°C
 DegCelsius delta = new DegCelsius(5.0); // increase in temperature of 5°C (quantity)
@@ -32,11 +36,14 @@ DegCelsius delta = new DegCelsius(5.0); // increase in temperature of 5°C (quan
 Console.Writeline((Kelvin)initial);     // output: 278.15 K
 Console.Writeline((DegKelvin)delta);    // output: 5 K
 ```
-Quantity and level arithmetics are different: you cannot add, multiply or divide levels as you can do it with quantities; you can only subtract levels (giving quantity) and add/subtract quantity to/from level (giving level). In more details it is shown in the following table:
+   
+#### **Arithmetic of quantities and levels**
+
+Arithmetic of levels is different from arithmetic of quantities: you cannot add, multiply or divide levels as you can do it with quantities; you can only subtract levels (giving quantity) and add/subtract quantity to/from level (giving level). In more details it is shown in the following table:
 
 <table style="background-color: floralwhite; width:100%">
-    <tr style="text-align: left;">
-		<th style="text-align: center;">operator</th><th>quantity arithmetic</th><th>level arithmetic</th>
+    <tr>
+		<th style="text-align: center;">operator</th><th style="text-align: left;">quantity arithmetic</th><th style="text-align: left;">level arithmetic</th>
     </tr>
     <tr>
 		<td style="text-align: center;">+</td><td>quantity + quantity &rarr; quantity</td><td>level + quantity &rarr; level<br/>quantity + level &rarr; level</td>
@@ -58,33 +65,55 @@ Quantity and level arithmetics are different: you cannot add, multiply or divide
     </tr>
 </table>
 
-For example:
+Continuing previous example:
 ```
 Celsius final = initial + delta; // final level at 10°C (level = level + quantity)
 delta = final - initial;         // change of 5°C (quantity = level - level)
 initial = final – delta;         // back to initial level at 5°C (level = level - quantity)
 ```
 
-Of course, you can build other scale types as well (not only for temperatures). For example:
-```
-// Building Height Scales
-// Note: building ground floor level is taken as a reference level
-scale GroundLevel = Meter 0.0;
-scale GarageLevel = Meter 8.0;  // the reference level is 8 Meters above garage floor
-```
+#### **Annoying duality**
 
-After that, you can more clearly and safely switch between scales: _GroundLevel_ and _GarageLevel_ types are distinct and you cannot combine them by mistake in an arithmetic expression, unless an explicit conversion is applied:
+Applying _scales_ can have a bit annoying consequences: it turns out that whenever you build some functionality for _quantities_ (_units_) then that functionality might be required for _levels_ (_scales_ corresponding to those _units_) as well.
+
+_LevelParser_ and _QuantityParser_ classes (see [Demo/UnitsOfMeasurement/Parsers](https://github.com/mangh/unitsofmeasurement/tree/master/Demo/UnitsOfMeasurement/Parsers)) is a good example of such duality: each of the classes is almost an exact copy of the other, except that _Scale\<T\>_ replace _Unit\<T\>_ and _ILevel\<T\>_ replace _IQuantity\<T\>_. That seems to be redundant as both functionalities serve the same purpose i.e. to parse the same input text with the same collections of allowed units: after all, input text of "100 deg.C" looks the same and refers to the same units (e.g. DegKelvin.Family) regardless of its final interpretation as either a _level_ or a _quantity_.
+
+To mitigate the problem new conversion methods have been introduced (as of release 2.0) for scales:
+
 ```C#
-int floorCount = 5; // 5 floors (excluding garages)
-Meter floorHeight = (Meter)4.0; // 4 m each floor
-
-// height relative to the ground floor (excluding garages)
-Meter buildingHeight = floorCount * floorHeight; // 20 m
-
-// top & bottom level relative to the ground floor
-GroundLevel buildingTop = GroundLevel.Zero + buildingHeight; // 20 m
-GroundLevel buildingbottom = (GroundLevel)GarageLevel.Zero;  // -8 m
-
-// height relative to the garage level
-Meter totalHeight = buildingTop - buildingbottom; // 28 m
+// Fahrenheit scale (for example)
+public static Fahrenheit From(IQuantity<double> q)
 ```
+and their proxies:
+
+```C#
+// Scale<T> proxy
+public abstract ILevel<T> From(IQuantity<T> quantity);
+```
+
+Their goal is to ease interpreting _quantity_ as a _level_ (or attaching _quantity_ to a _scale_) and defer issues resulting from distinguishing _levels_ and _quantities_ to a moment when the distinction is really essential. Now you can focus on _quantities_ as a basic processing entities and apply _QuantityParser_ for parsing _levels_ (!):
+
+```C#
+ILevel<double> GetTemperatureLevel(string input)
+{
+    // Scales provide units required by the QuantityParser:
+    var allowedScales = Catalog.Scales<double>(Kelvin.Family);
+
+    // QuantityParser instead of LevelParser:
+    var parser = new QuantityParser<double>(allowedScales); 
+
+    IQuantity<double> temperature;
+    if (!parser.TryParse(input, out temperature))
+    {
+        return null;
+    }
+    else
+    {
+        // Get scale correponding to the unit applied in the input string:
+        Scale<double> scale = Catalog.Scale(Kelvin.Family, temperature.Unit);
+        return /*ILevel<double>*/ scale.From(temperature);
+    }
+}
+```
+
+and forget about _LevelParser_. See [_Demo/RuntimeUnits_](https://github.com/mangh/unitsofmeasurement/tree/master/Demo/RuntimeUnits) for an additional example.
