@@ -116,4 +116,4 @@ ILevel<double> GetTemperatureLevel(string input)
 }
 ```
 
-and forget about _LevelParser_. See [_Demo/RuntimeUnits_](https://github.com/mangh/unitsofmeasurement/tree/master/Demo/RuntimeUnits) for an additional example.
+and forget about _LevelParser_ (at least in this case). See [_Demo/RuntimeUnits_](https://github.com/mangh/unitsofmeasurement/tree/master/Demo/RuntimeUnits) for an additional example.
