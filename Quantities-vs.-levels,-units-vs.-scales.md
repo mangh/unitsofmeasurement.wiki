@@ -74,9 +74,9 @@ initial = final – delta;         // back to initial level at 5°C (level = lev
 
 #### **Annoying duality**
 
-Applying _scales_ can have a bit annoying consequences: it turns out that whenever you build some functionality for _quantities_ (_units_) then that functionality might be required for _levels_ (_scales_ corresponding to those _units_) as well.
+_Quantity_-_Level_ duality has an annoying consequence: whenever you build some functionality for _quantities_ (_units_) then you find quickly that it is needed for _levels_ (_scales_) as well. In the end you build that functionality twice: one for _units_ and its twin copy for _scales_.
 
-_LevelParser_ and _QuantityParser_ classes (see [Demo/UnitsOfMeasurement/Parsers](https://github.com/mangh/unitsofmeasurement/tree/master/Demo/UnitsOfMeasurement/Parsers)) is a good example of such duality: each of the classes is almost an exact copy of the other, except that _Scale\<T\>_ replace _Unit\<T\>_ and _ILevel\<T\>_ replace _IQuantity\<T\>_. That seems to be redundant as both functionalities serve the same purpose i.e. to parse the same input text with the same collections of allowed units: after all, input text of "100 deg.C" looks the same and refers to the same units (e.g. DegKelvin.Family) regardless of its final interpretation as either a _level_ or a _quantity_.
+_LevelParser_ and _QuantityParser_ classes (see [Demo/UnitsOfMeasurement/Parsers](https://github.com/mangh/unitsofmeasurement/tree/master/Demo/UnitsOfMeasurement/Parsers)) is a good example of such redundancy: each of the classes is almost an exact copy of the other one, except that _Scale\<T\>_ replace _Unit\<T\>_ and _ILevel\<T\>_ replace _IQuantity\<T\>_. Yet both classes serve the same purpose i.e. to parse the same input text with the same collections of allowed units: after all, input text of "100 deg.C" looks the same and refers to the same units (e.g. DegKelvin.Family) regardless of its final interpretation as either a _level_ or a _quantity_.
 
 To mitigate the problem new conversion methods have been introduced (as of release 2.0) for scales:
 
