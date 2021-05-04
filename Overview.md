@@ -69,16 +69,16 @@ void CalculateProjectileRange(Degree degrees, out Second tmax, out Meter xmax, o
     Meter      h = (Meter)0.0;          // the initial height of the projectile
     Radian angle = (Radian)degrees;     // the angle at which the projectile is launched
     // the time it takes for the projectile to finish its trajectory:
-    tmax = (v * UMath.Sin(angle) + UMath.Sqrt((v * UMath.Sin(angle)) * (v * UMath.Sin(angle)) + 2.0 * g * h)) / g;
+    tmax = (v * Sin(angle) + Sqrt(v * Sin(angle) * v * Sin(angle) + 2.0 * g * h)) / g;
     // the max vertical distance traveled by the projectile
     ymax = h;
-    for (Second t = Second.Zero; t < tmax; t++)
+    for (Second t = (Second)1.0; t < tmax; t++)
     {
-        Meter y = h + v * UMath.Sin(angle) * t - g * t * t / 2.0;
+        Meter y = h + v * Sin(angle) * t - g * t * t / 2.0;
         if (y > ymax) ymax = y;
     }
     // the total horizontal distance traveled by the projectile
-    xmax = v * UMath.Cos(angle) * tmax;
+    xmax = v * Cos(angle) * tmax;
 }
 ```
 You can also refer to units via their proxies (_Unit\<T\>_ and _Scale\<T\>_ proxies gathered in a static _Catalog_ class) and use them as variables or collections when you cannot refer to any explicit unit(s):
