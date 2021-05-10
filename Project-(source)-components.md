@@ -1,8 +1,8 @@
 ### Component dependency diagram
 
 ![Component Dependency Diagram](https://github.com/mangh/unitsofmeasurement/wiki/Component-Dependency-Diagram.png)
-* Each component has a separate solution folder: _Core_, _Units_, ~~_Catalog_,~~ _Parsers_, _RuntimeLoader_.
-* _RuntimeLoader_ and/or ~~_Catalog_~~ _Parsers_ can be safely removed from the solution without breaking the remaining functionality.
+* Each component has a separate solution folder: _Core_, _Units_, _Parsers_, _RuntimeLoader_.
+* _RuntimeLoader_ and/or _Parsers_ can be safely removed from the solution without breaking the remaining functionality.
 * External _Man.UnitsOfMeasurement.Parser.dll_ is required for parsing unit/scale text definitions at design-time. _RuntimeLoader_ component (if not removed) requires the parser also at run-time. The parser can be found in `%LOCALAPPDATA%\Microsoft\VisualStudio\nn.n\Extensions\<VSIX_install_folder>\`.
 
 ### Core
@@ -17,7 +17,9 @@
 ### Units
 
 * _\_definitions.txt_ : user definitions for unit & scale types and their relationship (input for _\_generator.tt_).
-* _\_generator.tt_ : T4 text template for generating unit & scale types and (as of release 2.0) their proxies. You can customize generated units and scales by modifying _ProcessUnit_ and/or _ProcessScale_ methods within this template.
+* _\_generator.tt_ : T4 text template for generating unit & scale types and (as of release 2.0) their proxies. 
+* _\_unit.t4_ : you can modify this file to customize generated units.
+* _\_scale.t4_ : you can modify this file to customize generated scales.
 * _\_generator.txt_ : report from generating units & scales.
 * _\*.cs files_ dependent on _\_generator.tt_ (attached to generator tree): unit & scale types generated at each run of the generator.
 * _\*.cs files_ independent of _\_generator.tt_ (disconnected from generator tree): user .cs files for extending functionality of generated types.
@@ -64,9 +66,8 @@ Sample output:
 ### RuntimeLoader
 
 * To load (late) units and scales from a definition text file (or string) at run-time. Late definitions have the same syntax as compile-time definitions and may refer to compile-time units exactly the same way as if they were specified at compile time.
-* You can customize types generated for late units by modifying _ProcessUnit_ and/or _ProcessScale_ methods within [_RuntimeLoader\\Generator.tt_](https://github.com/mangh/unitsofmeasurement/blob/master/Demo/UnitsOfMeasurement/RuntimeLoader/Generator.tt) (preprocessed/run-time) template.
-* Reflection mechanism is applied here but only to retrieve new units from the compiled late definitions and it is not used at all for operating them.
 * The loader requires _Man.UnitsOfMeasurement.Parser.dll_ at runtime (apart from _Core_ types it requires at compile-time).
+* Reflection mechanism is applied here but only to retrieve new units from the compiled late definitions and it is not used at all for operating them.
 
 Sample definitions of late units:
 ```
